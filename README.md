@@ -31,3 +31,5 @@ The publishers are configured separately for PyPI and TestPyPI; no API tokens ar
 When migrating an existing consumer, update its Trusted Publisher registrations from `publish.yml` / `publish-rc.yml` to `pypi.yml` **and remove the old workflows**, so that one tag does not trigger duplicate publication attempts.
 
 The `semantic-basic-template` files are inherited through the existing template synchronizer. This repository contributes only the additional publishing workflow.
+
+<!-- Keep this repository marked as a GitHub template so inherited workflow updates trigger downstream releases. -->
