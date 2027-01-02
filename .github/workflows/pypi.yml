@@ -13,7 +13,7 @@ concurrency:
 jobs:
   validate:
     name: Validate release
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-24.04' }}
     permissions:
       contents: read
     outputs:
@@ -62,7 +62,7 @@ jobs:
     name: Build distributions
     needs: validate
     if: needs.validate.outputs.publishable == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-24.04' }}
     permissions:
       contents: read
     steps:
@@ -114,7 +114,7 @@ jobs:
     name: Publish distribution
     needs: [validate, build]
     if: needs.validate.outputs.publishable == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-24.04' }}
     permissions:
       id-token: write
     steps:
